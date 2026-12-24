@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tutor Playground · Essam</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="engine.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#163f36"/><path d="M10 20h20M20 10v20" stroke="#d7f699" stroke-width="5"/><circle cx="29" cy="11" r="3" fill="#faad70"/></svg>Tutor Playground</div><div class="offline">Offline simulation</div></header>
+<main>
+<div class="eyebrow">PRODUCT ENGINEERING &nbsp; / &nbsp; 01</div>
+<h1>How much help is enough?</h1>
+<p class="sub">Choose an exercise, request a hint, then see what happens when a tutor gets the context wrong.</p>
+<div class="grid">
+<section>
+<div class="bar"><label for="exercise">Exercise</label><select id="exercise"></select></div>
+<div class="board"><div id="math"></div><div class="marks" aria-hidden="true">✳</div></div>
+<div class="bar"><label for="language">Help language</label>
+<select id="language"><option value="en">English</option><option value="fr">Français</option><option value="ar">العربية</option></select></div>
+<div class="controls"><button data-intent="hint">Give me a hint</button><button data-intent="solve">Show steps</button></div>
+<div class="answer" aria-live="polite"><div id="tag"></div><div id="text"></div><div id="steps"></div></div>
+</section>
+<aside>
+<div class="bar"><h2>Behind the reply</h2><button id="reset">Reset</button></div>
+<label for="mode">Simulated response</label>
+<select id="mode"><option value="normal">Matches request</option><option value="stale">Wrong exercise</option><option value="locale">Wrong language tag</option><option value="steps">Wrong type of help</option></select>
+<p class="note">Try a mismatch, then request the same hint again. Invalid replies stay out of the saved answers.</p>
+<div class="metric"><span>Simulated calls</span><strong id="calls">0</strong></div>
+<div class="metric"><span>Saved replies reused</span><strong id="hits">0</strong></div>
+<h3>Recent requests</h3><ol id="history" aria-live="polite"></ol>
+</aside>
+</div>
+<footer>All lessons and replies are synthetic. No model calls, accounts or tracking. Refreshing clears this session.</footer>
+</main>
+</body>
+</html>
